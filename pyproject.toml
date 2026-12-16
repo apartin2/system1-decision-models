@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "system1-decision-models"
+version = "0.1.0"
+description = "Jev-style typed System-1 decision primitives vs. zero-shot classifiers and calibrated probes on CPU."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Aaron Partin" }]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scipy>=1.12",
+    "scikit-learn>=1.4",
+    "pydantic>=2.7",
+    "fastapi>=0.111",
+    "httpx>=0.27",
+    "uvicorn>=0.30",
+    "matplotlib>=3.8",
+    "fastembed>=0.3",
+    "onnxruntime>=1.18",
+    "transformers>=4.42",
+    "torch>=2.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
